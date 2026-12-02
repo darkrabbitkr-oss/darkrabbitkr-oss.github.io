@@ -121,7 +121,7 @@
         humanTotal += humanCount;
         botTotal += botCount;
 
-        if (lower.includes('-setup-') && lower.endsWith('.exe')) {
+        if (lower.includes('-setup') && lower.endsWith('.exe')) {
           byPlatform.winSetup += count;
           humanByPlatform.winSetup += humanCount;
         } else if (lower.includes('-portable-') && lower.endsWith('.exe')) {
