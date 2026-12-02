@@ -250,7 +250,7 @@
             </div>
             <div class="owner-stats-kpis">
               <div class="owner-kpi"><span>전체 실유저 합계</span><strong class="tabular">${stats.grandHumanTotal.toLocaleString('ko-KR')}회</strong><small class="tabular">원본 ${stats.grandTotal.toLocaleString('ko-KR')}회 · 봇 -${stats.grandBotTotal.toLocaleString('ko-KR')}</small></div>
-              <div class="owner-kpi"><span>원피스 실유저 (DMG ${stats.op.humanByPlatform.macDmg} · ZIP ${stats.op.humanByPlatform.winZip})</span><strong class="tabular">${stats.op.humanTotal.toLocaleString('ko-KR')}회</strong><small class="tabular">원본 ${stats.op.total.toLocaleString('ko-KR')}회</small></div>
+              <div class="owner-kpi"><span>원피스 실유저 (Win ${stats.op.humanByPlatform.winSetup} · Mac ${stats.op.humanByPlatform.macDmg} · APK ${stats.op.humanByPlatform.androidApk})</span><strong class="tabular">${stats.op.humanTotal.toLocaleString('ko-KR')}회</strong><small class="tabular">원본 ${stats.op.total.toLocaleString('ko-KR')}회</small></div>
               <div class="owner-kpi"><span>아이실드 21 실유저</span><strong class="tabular">${stats.es.humanTotal.toLocaleString('ko-KR')}회</strong><small class="tabular">원본 ${stats.es.total.toLocaleString('ko-KR')}회 · 봇 -${stats.es.botTotal.toLocaleString('ko-KR')}</small></div>
               <div class="owner-kpi"><span>ES21 플랫폼별 실유저</span><strong class="tabular">Win ${stats.es.humanByPlatform.winSetup + stats.es.humanByPlatform.winPortable} · Mac ${stats.es.humanByPlatform.macDmg} · APK ${stats.es.humanByPlatform.androidApk}</strong><small class="tabular">설치형 ${stats.es.humanByPlatform.winSetup} · 포터블 ${stats.es.humanByPlatform.winPortable}</small></div>
             </div>
