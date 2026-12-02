@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://darkrabbitkr-oss.github.io/sitemap.xml
+Sitemap: https://darkrabbitkr-oss.github.io/eyeshield21/sitemap.xml
