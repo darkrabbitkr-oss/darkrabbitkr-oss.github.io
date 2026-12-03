@@ -694,9 +694,53 @@ button {
 }
 
 .footer {
-  padding: 28px 20px 40px;
+  padding: 28px 20px 44px;
   font-size: 0.86rem;
   color: var(--ink-subtle);
+}
+
+.footer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.footer-legal {
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-legal-title {
+  font-size: 0.88rem;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.footer-legal-body {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.footer-rights-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink-subtle);
+}
+
+.footer-rights-list strong {
+  color: var(--ink-muted);
 }
 
 .footer-inner {
