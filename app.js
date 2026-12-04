@@ -1,10 +1,11 @@
 (function () {
   const KEY = 'dr-hub-theme';
   const OWNER_KEY = 'dr-owner-stats';
-  const CACHE_KEY = 'dr-hub-dl-cache-v3';
+  const CACHE_KEY = 'dr-hub-dl-cache-v4';
   const CACHE_TTL_MS = 60000;
   const ES21_API_URL = 'https://api.github.com/repos/darkrabbitkr-oss/eyeshield21/releases?per_page=100';
   const OPGV_API_URL = 'https://api.github.com/repos/darkrabbitkr-oss/onepiece/releases?per_page=100';
+  const PTS_API_URL = 'https://api.github.com/repos/darkrabbitkr-oss/pokemon-trainer/releases?per_page=100';
 
   const html = document.documentElement;
   const toggleBtn = document.getElementById('theme-toggle');
@@ -170,22 +171,26 @@
       }
     }
 
-    const [esRes, opRes] = await Promise.all([
+    const [esRes, opRes, ptsRes] = await Promise.all([
       fetch(ES21_API_URL, { headers: { Accept: 'application/vnd.github+json' } }),
       fetch(OPGV_API_URL, { headers: { Accept: 'application/vnd.github+json' } }),
+      fetch(PTS_API_URL, { headers: { Accept: 'application/vnd.github+json' } }),
     ]);
 
     const esJson = esRes.ok ? await esRes.json() : [];
     const opJson = opRes.ok ? await opRes.json() : [];
+    const ptsJson = ptsRes.ok ? await ptsRes.json() : [];
 
     const es = parseRepoReleases(esJson);
     const op = parseRepoReleases(opJson);
+    const pts = parseRepoReleases(ptsJson);
     const stats = {
-      grandTotal: es.total + op.total,
-      grandHumanTotal: es.humanTotal + op.humanTotal,
-      grandBotTotal: es.botTotal + op.botTotal,
+      grandTotal: es.total + op.total + pts.total,
+      grandHumanTotal: es.humanTotal + op.humanTotal + pts.humanTotal,
+      grandBotTotal: es.botTotal + op.botTotal + pts.botTotal,
       es,
       op,
+      pts,
       fetchedAt: Date.now(),
     };
 
@@ -223,6 +228,10 @@
       });
 
       const verChips = [
+        ...(stats.pts ? stats.pts.releases : []).map(
+          (r) =>
+            `<span class="owner-ver-chip${r.humanTotal > 0 ? ' owner-ver-chip-human' : ''} tabular">PTS ${escapeHtml(r.tag)} <b>실유저 ${r.humanTotal.toLocaleString('ko-KR')}회</b><small>(원본 ${r.total.toLocaleString('ko-KR')})</small></span>`,
+        ),
         ...stats.op.releases.map(
           (r) =>
             `<span class="owner-ver-chip${r.humanTotal > 0 ? ' owner-ver-chip-human' : ''} tabular">OPGV ${escapeHtml(r.tag)} <b>실유저 ${r.humanTotal.toLocaleString('ko-KR')}회</b><small>(원본 ${r.total.toLocaleString('ko-KR')})</small></span>`,
@@ -242,6 +251,7 @@
                 <p class="owner-stats-note">전체 팬게임 실유저 추정 다운로드 (일괄 봇스캔 -${stats.grandBotTotal.toLocaleString('ko-KR')}회 제외) · 갱신 ${escapeHtml(timeStr)}</p>
               </div>
               <div class="owner-stats-controls">
+                <a class="owner-mini-btn" href="./pokemon-trainer/#downloads">포켓몬 상세</a>
                 <a class="owner-mini-btn" href="./onepiece/#downloads">원피스 상세</a>
                 <a class="owner-mini-btn" href="./eyeshield21/#downloads">아이실드 상세</a>
                 <button class="owner-mini-btn" id="hub-stats-refresh" type="button">새로고침</button>
@@ -250,9 +260,9 @@
             </div>
             <div class="owner-stats-kpis">
               <div class="owner-kpi"><span>전체 실유저 합계</span><strong class="tabular">${stats.grandHumanTotal.toLocaleString('ko-KR')}회</strong><small class="tabular">원본 ${stats.grandTotal.toLocaleString('ko-KR')}회 · 봇 -${stats.grandBotTotal.toLocaleString('ko-KR')}</small></div>
+              <div class="owner-kpi"><span>포켓몬 실유저 (Win ${stats.pts ? stats.pts.humanByPlatform.winSetup : 0} · Mac ${stats.pts ? stats.pts.humanByPlatform.macDmg : 0})</span><strong class="tabular">${(stats.pts ? stats.pts.humanTotal : 0).toLocaleString('ko-KR')}회</strong><small class="tabular">원본 ${(stats.pts ? stats.pts.total : 0).toLocaleString('ko-KR')}회</small></div>
               <div class="owner-kpi"><span>원피스 실유저 (Win ${stats.op.humanByPlatform.winSetup} · Mac ${stats.op.humanByPlatform.macDmg} · APK ${stats.op.humanByPlatform.androidApk})</span><strong class="tabular">${stats.op.humanTotal.toLocaleString('ko-KR')}회</strong><small class="tabular">원본 ${stats.op.total.toLocaleString('ko-KR')}회</small></div>
               <div class="owner-kpi"><span>아이실드 21 실유저</span><strong class="tabular">${stats.es.humanTotal.toLocaleString('ko-KR')}회</strong><small class="tabular">원본 ${stats.es.total.toLocaleString('ko-KR')}회 · 봇 -${stats.es.botTotal.toLocaleString('ko-KR')}</small></div>
-              <div class="owner-kpi"><span>ES21 플랫폼별 실유저</span><strong class="tabular">Win ${stats.es.humanByPlatform.winSetup + stats.es.humanByPlatform.winPortable} · Mac ${stats.es.humanByPlatform.macDmg} · APK ${stats.es.humanByPlatform.androidApk}</strong><small class="tabular">설치형 ${stats.es.humanByPlatform.winSetup} · 포터블 ${stats.es.humanByPlatform.winPortable}</small></div>
             </div>
             <div class="owner-ver-list">${verChips}</div>
           </div>
